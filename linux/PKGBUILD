@@ -1,0 +1,21 @@
+pkgname=cozydesk
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Low-RAM desktop weather and seasonal overlay for Arch Linux"
+arch=('x86_64')
+url="https://github.com/YOUR_USERNAME/cozydesk"
+license=('MIT')
+depends=('gtk4' 'gtk4-layer-shell' 'glibc')
+makedepends=('gcc' 'pkgconf')
+
+build() {
+  local repo_dir
+  repo_dir="$(cd "$startdir/.." && pwd)"
+  gcc -O2 -Wall -Wextra "$repo_dir/cozy_core.c" "$repo_dir/linux/platform_linux.c" \
+    -I"$repo_dir" -o "$srcdir/cozydesk" \
+    $(pkg-config --cflags --libs gtk4 gtk4-layer-shell-0) -lm
+}
+
+package() {
+  install -Dm755 "$srcdir/cozydesk" "$pkgdir/usr/bin/cozydesk"
+}
