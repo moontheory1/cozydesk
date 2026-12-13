@@ -4,10 +4,10 @@ A lightweight, low-RAM desktop weather and seasonal overlay for **Arch Linux (KD
 
 ## Features
 - **7 Modes:** Snow, Rain, Autumn Leaves, Spring Petals, Summer Fireflies, Fireplace Embers, and Clear.
-- **Window-Top Snow & Snowplough:** Snow accumulates at the bottom of your screen and interacts with open window top edges.
+- **Window-Top Snow & Gravity Drop:** Snow layers along the bottom and on open window top edges, falling with gravity when windows move or close.
+- **Snowballs & Snowman:** Gather snow by dragging, launch snowballs with gravity, and stack snowman parts.
 - **Top Garland & Frost:** Optional glowing top-edge fairy lights and frosted screen edge.
-- **Layer Placement:** Display effects **Over Windows**, **Desktop Only** (behind windows), or in a **Top Strip**.
-- **Live Controls:** Adjust intensity, particle size, fall speed, and wind.
+- **Layer Placement:** Display effects **Over Windows** (click-through), **Desktop Only** (wallpaper layer), or in a **Top Strip**.
 - **Low Memory Footprint:** Uses fixed-size C arrays with no per-frame heap allocations.
 
 ---
@@ -75,11 +75,13 @@ cd cozydesk
    - `--wind -2.5..2.5`
    - `--no-garland` (disable top fairy lights)
    - `--frost` (enable frosted top edge)
+   - `--interactive` (enable mouse drag snowballs & snowman placement)
 
 4. **Runtime controls (while running):**
    ```bash
-   pkill -USR1 cozydesk   # Snowplough (clear bottom snow pile)
+   pkill -USR1 cozydesk   # Snowplough (clear bottom & window snow piles)
    pkill -USR2 cozydesk   # Toggle frosted top edge
+   pkill -TERM cozydesk   # Toggle interactive snowball/snowman pointer capture
    ```
 
 ---
@@ -87,7 +89,7 @@ cd cozydesk
 ### Windows 10 / 11
 
 1. **Run:** Double-click `cozydesk-win64.exe`.
-2. **Controls:** Right-click (or left-click) the **CozyDesk** icon in the Windows system tray to switch modes, clear snow (`Snowplough`), toggle frost/garland, switch between `Over Windows` and `Desktop Only`, or quit.
+2. **Controls:** Right-click (or left-click) the **CozyDesk** icon in the Windows system tray to switch modes, throw snowballs, add snowman parts, clear snow (`Snowplough`), toggle frost/garland, switch between `Over Windows` and `Wallpaper Only`, or quit.
 3. **Auto-start on login:**
    - Press `Win + R`, type `shell:startup`, and press **Enter**.
    - Place a shortcut to `cozydesk-win64.exe` inside that Startup folder.
